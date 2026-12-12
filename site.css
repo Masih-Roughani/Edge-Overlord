@@ -104,7 +104,7 @@ h3 { font-size: 1.22rem; line-height: 1.45; }
 
 @media (max-width: 760px) {
   .wrap { width: min(100% - 2rem, 38rem); }
-  .top-inner { gap: .6rem; }
+  .top-inner { grid-template-columns: auto 1fr auto; gap: .6rem; }
   .top nav { gap: .8rem; }
   .brand { font-size: 1rem; }
   .brand img { width: 29px; height: 29px; }
