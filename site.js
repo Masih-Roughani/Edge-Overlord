@@ -1,4 +1,5 @@
-import { mountShowcase } from './showcase.js';
+import { mountShowcase } from './showcase.js?v=story';
+import { mountStory } from './story.js';
 
 const stage = document.querySelector('[data-showcase]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,4 +22,9 @@ if (stage && 'IntersectionObserver' in window) {
     });
   }, { rootMargin: '120px' });
   stageLoader.observe(stage);
+}
+
+const story = document.querySelector('[data-story]');
+if (story && 'IntersectionObserver' in window && 'ResizeObserver' in window && CSS.supports('position', 'sticky')) {
+  mountStory(story, reducedMotion);
 }
