@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Edge Overlord">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2430"/>
+      <stop offset="1" stop-color="#070b10"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d7a4"/>
+      <stop offset="1" stop-color="#a8814a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g stroke="url(#brass)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="118" y="146" width="276" height="176" rx="18" stroke-width="14"/>
+    <path d="M256 322v44" stroke-width="14"/>
+    <path d="M196 382h120" stroke-width="14"/>
+    <path d="M160 206h96M160 244h72M160 282h120" stroke-width="10" opacity=".85"/>
+    <circle cx="352" cy="212" r="26" stroke-width="12"/>
+    <path d="M352 198v16l12 8" stroke-width="10"/>
+  </g>
+  <path d="M118 146 256 92l138 54" stroke="#6f8f7c" stroke-width="10" fill="none" stroke-linecap="round" opacity=".75"/>
+</svg>
