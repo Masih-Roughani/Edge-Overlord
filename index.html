@@ -14,6 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://masih-roughani.github.io/Edge-Overlord/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
   <title>Edge Overlord | از یک میز کار تا یک شبکهٔ جهانی</title>
 </head>
 <body>
@@ -21,7 +22,7 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="./" lang="en" dir="ltr"><img src="./assets/mark.svg" alt="" width="37" height="37">Edge Overlord</a>
-      <nav aria-label="منوی اصلی"><a href="#trailer">ویدیو</a><a href="#gameplay">روند بازی</a></nav>
+      <nav aria-label="منوی اصلی"><a href="#showcase">نمای سه‌بعدی</a><a href="#trailer">ویدیو</a><a href="#gameplay">روند بازی</a></nav>
       <a class="locale" href="./en/" lang="en" hreflang="en">English</a>
     </div>
   </header>
@@ -37,20 +38,32 @@
           <a class="button secondary" href="#trailer">دیدن تیزر <span class="play-icon" aria-hidden="true">▶</span></a>
         </div>
       </div>
-      <figure class="hero-stage">
-        <img src="./assets/workstation.webp" width="1200" height="800" fetchpriority="high" alt="نمای ایزومتریک اتاق سه‌بعدی بازی با میز کار، تخت و رک سرور">
-        <figcaption>اتاق کار در <bdi lang="en">Edge Overlord</bdi></figcaption>
+      <figure class="hero-stage" id="showcase" data-showcase>
+        <div class="stage-view" data-stage-view>
+          <img class="stage-still" src="./assets/workstation.webp" width="1200" height="800" fetchpriority="high" alt="نمای ایزومتریک اتاق سه‌بعدی بازی با میز کار، تخت و رک سرور">
+          <canvas data-scene hidden aria-label="نمای سه‌بعدی Edge Overlord" aria-describedby="orbit-help"></canvas>
+        </div>
+        <figcaption class="stage-footer">
+          <div class="scene-tabs" role="group" aria-label="صحنه‌های سه‌بعدی" data-controls hidden>
+            <button type="button" data-scene-id="room" aria-pressed="true">اتاق کار</button>
+            <button type="button" data-scene-id="rack" aria-pressed="false">دیتاسنتر</button>
+            <button type="button" data-scene-id="network" aria-pressed="false">شبکه</button>
+            <button class="motion-control" type="button" data-motion aria-label="توقف حرکت خودکار" data-pause="توقف حرکت خودکار" data-resume="ادامهٔ حرکت خودکار"><span aria-hidden="true">Ⅱ</span></button>
+          </div>
+          <p id="orbit-help" data-orbit-help hidden>برای چرخاندن، بکشید یا از کلیدهای جهت‌دار استفاده کنید.</p>
+          <p data-static-caption>اتاق کار در <bdi lang="en">Edge Overlord</bdi></p>
+        </figcaption>
       </figure>
     </section>
 
     <section class="panel" id="trailer" aria-labelledby="trailer-title">
       <div class="wrap trailer">
-        <div>
+        <div class="trailer-copy" data-reveal>
           <h2 id="trailer-title">بازی در <em>۲۰ ثانیه</em></h2>
           <p>ارتقای اتاق، ساخت شبکه، افزایش ظرفیت دیتاسنتر و تحویل اولین پروژه‌ها را در تیزر ببین.</p>
           <a class="text-link" href="./assets/gameplay.mp4">باز کردن فایل ویدیو <span aria-hidden="true">↗</span></a>
         </div>
-        <video controls playsinline preload="none" poster="./assets/trailer-poster.webp" width="1080" height="1080" aria-label="تیزر بیست ثانیه‌ای بازی Edge Overlord">
+        <video controls playsinline preload="none" poster="./assets/trailer-poster.webp" width="720" height="720" aria-label="تیزر بیست ثانیه‌ای بازی Edge Overlord">
           <source src="./assets/gameplay.mp4" type="video/mp4">
           <track kind="captions" src="./assets/trailer-fa.vtt" srclang="fa" label="فارسی">
           <track kind="subtitles" src="./assets/trailer-en.vtt" srclang="en" label="English">
@@ -60,16 +73,16 @@
     </section>
 
     <section class="wrap gameplay" id="gameplay" aria-labelledby="gameplay-title">
-      <div class="section-heading">
+      <div class="section-heading" data-reveal>
         <h2 id="gameplay-title">شیفت اول از اینجا شروع می‌شود</h2>
         <p>هر قرارداد بهت کمک می‌کند برای ارتقای بعدی یا اولین دیتاسنتر پول جمع کنی.</p>
       </div>
       <div class="gameplay-grid">
-        <figure class="network-stage">
+        <figure class="network-stage" data-reveal>
           <img src="./assets/network.webp" width="1120" height="934" loading="lazy" alt="نقشهٔ بازی با مسیرهای اتصال بین سایت‌های لبه در اروپا، آمریکای شمالی و ایران">
           <figcaption>نقشهٔ سایت‌های لبه در بازی</figcaption>
         </figure>
-        <div class="steps">
+        <div class="steps" data-reveal>
           <section><h3>پشت میز کار</h3><p>از داخل اتاق سه‌بعدی وارد <bdi lang="en">EdgeOS</bdi> شو، قرارداد بگیر و با درآمدت میز و سخت‌افزار را ارتقا بده.</p></section>
           <section><h3>شرکت خودت</h3><p>در آکادمی مهارت یاد بگیر، دفتر باز کن و پروژه‌ها را بین اعضای تیم تقسیم کن.</p></section>
           <section><h3>شبکهٔ لبه</h3><p>در شهرهای مختلف سایت راه بینداز، ظرفیت پردازشی و خنک‌کننده‌ها را ارتقا بده و سایت‌ها را به هم وصل کن.</p></section>
